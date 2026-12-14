@@ -27,7 +27,7 @@ fun ListGameCard(app: AppInfo) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = 16.dp, end=16.dp),
+            .padding(bottom = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         AppIcon(app, 60)

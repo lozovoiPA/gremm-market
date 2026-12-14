@@ -19,26 +19,35 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.colorResource
+import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.implus.gremmarket.ui.AppNavHost
 import com.implus.gremmarket.ui.Destination
+import com.implus.gremmarket.ui.HomeGamesContent
+import com.implus.gremmarket.ui.HomeScreenScaffold
 import com.implus.gremmarket.ui.account.AccountScreenContent
 import com.implus.gremmarket.ui.account.AccountScreenScaffold
+import com.implus.gremmarket.ui.appsinfo.AppsInfoScreenContent
+import com.implus.gremmarket.ui.appsinfo.AppsInfoScreenScaffold
 import com.implus.gremmarket.ui.deviceapps.DeviceAppsScreenScaffold
 import com.implus.gremmarket.ui.deviceapps.content.DeviceAppsGeneralContent
 import com.implus.gremmarket.ui.deviceapps.content.DeviceAppsManagementContent
 
 val LocalNavigation = staticCompositionLocalOf<NavHostController> { error("Not provided") }
 val DeviceAppsLocalNavigation = staticCompositionLocalOf<NavHostController> { error("Not provided") }
+
+val HomeLocalNavigation = staticCompositionLocalOf<NavHostController> { error("Not provided") }
 
 class MainActivity : ComponentActivity(){
 
@@ -61,7 +70,7 @@ class MainActivity : ComponentActivity(){
                 ) {
                     AppNavHost(
                         navController = navController,
-                        startDestination = Destination.HOME_GAMES
+                        startDestination = Destination.HOME
                     )
                 }
             }
@@ -78,6 +87,42 @@ fun Context.findActivity(): Activity? {
         context = context.baseContext
     }
     return null
+}
+
+@Composable
+fun HomeScreen() {
+    val view = LocalView.current
+    val activity = view.context.findActivity()
+    val window = activity?.window
+
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+    val currentGraph = backStackEntry?.destination?.hierarchy?.lastOrNull()?.route
+
+    CompositionLocalProvider(
+        HomeLocalNavigation provides navController
+    ) {
+        SystemSurface() { modifier ->
+            HomeScreenScaffold(
+                modifier = modifier,
+                includeTabs = currentRoute == Destination.HOME_GAMES.route
+            ) { contentPadding, innerModifier ->
+                NavHost(
+                    navController = navController,
+                    route = Destination.HOME.route,
+                    startDestination = Destination.HOME_GAMES.route
+                ) {
+                    composable(Destination.HOME_GAMES.route) {
+                        HomeGamesContent(contentPadding, innerModifier)
+                    }
+                    composable(Destination.HOME_APPSINFO.route) {
+                        AppsInfoScreenContent(contentPadding, innerModifier)
+                    }
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -140,6 +185,21 @@ fun AccountScreen() {
             modifier = modifier
         ) { contentPadding, innerModifier, listState ->
             AccountScreenContent(contentPadding, innerModifier, listState)
+        }
+    }
+}
+
+@Composable
+fun AppsInfoScreen() {
+    val view = LocalView.current
+    val activity = view.context.findActivity()
+    val window = activity?.window
+
+    SystemSurface() { modifier ->
+        AppsInfoScreenScaffold(
+            modifier = modifier
+        ) { contentPadding, innerModifier ->
+            AppsInfoScreenContent(contentPadding, innerModifier)
         }
     }
 }

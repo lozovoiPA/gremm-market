@@ -30,6 +30,7 @@ fun HomeTabCarousel( modifier: Modifier) {
         containerColor = Color.White,
         contentColor = colorResource(R.color.MarketBlue),
         edgePadding = 0.dp,
+        minTabWidth = 50.dp,
         tabs = {
             tabs.forEachIndexed { index, title ->
                 Tab(

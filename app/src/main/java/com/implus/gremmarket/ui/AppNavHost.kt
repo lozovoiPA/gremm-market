@@ -13,28 +13,21 @@ import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.implus.gremmarket.AccountScreen
 import com.implus.gremmarket.DeviceAppsScreen
-
-/* // Можно делать таргеты навхоста в виде сериализуемых классов.
-// Это удобно если например экземпляры классов могут изменять наполнение страницы.
-// Например если это страницы пользователей. То Навхост может передавать объект.
-@Serializable
-object Home
-@Serializable
-object Account
-@Serializable
-object DeviceApps
-*/
+import com.implus.gremmarket.HomeScreen
 
 enum class Destination(
     val route: String,
     val label: String
 ) {
     ROOT("root", ""),
+    HOME("home", ""),
     HOME_GAMES("home-games", "Игры"),
+    HOME_APPSINFO("home-apps-info", "Вы"),
     ACCOUNT("account", "Аккаунт"),
     DEVICEAPPS("device-apps", ""),
     DEVICEAPPS_GENERAL("device-apps-general", "Общие сведения"),
-    DEVICEAPPS_APPS("device-apps-management", "Управление")
+    DEVICEAPPS_APPS("device-apps-management", "Управление"),
+    APPSLIST("apps-list", "Ваши приложения")
 }
 
 @Composable
@@ -51,8 +44,16 @@ fun AppNavHost(
         route = Destination.ROOT.route,
         startDestination = startDestination.route
     ) {
-        composable(Destination.HOME_GAMES.route) {
-            HomeScreen()
+        navigation(route = Destination.HOME.route, startDestination = Destination.HOME_GAMES.route) {
+            composable(Destination.HOME_GAMES.route) {
+                HomeScreen()
+            }
+            composable(Destination.HOME_APPSINFO.route) {
+                HomeScreen()
+            }
+        }
+        composable(Destination.APPSLIST.route) {
+            //HomeScreen()
         }
         composable(
             route = Destination.ACCOUNT.route,

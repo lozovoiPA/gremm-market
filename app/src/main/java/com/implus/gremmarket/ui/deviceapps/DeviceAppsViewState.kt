@@ -258,7 +258,9 @@ data class AppInfo(
     val genre: String = "",
     val subgenre: String = "",
     val price: String = "",
-    val shortDescription: String = ""
+    val shortDescription: String = "",
+    val wishlist: Boolean = false,
+    val archive: Boolean = false
 )
 
 val sampleApps = listOf(
@@ -285,7 +287,17 @@ val sampleApps = listOf(
     AppInfo("Resource 4 Photo Widget", "57 МБ", "🟢", installed = true),
     AppInfo("Мяундекс Клавиатура с Алиной", "398 МБ", "Мяу", installed = true),
     AppInfo("Лед NPV", "107 МБ", "🔥", installed = true),
-    AppInfo("Y (Ранее Wtiwwer)", "1,91 ГБ", "Y", installed = true)
+    AppInfo("Y (Ранее Wtiwwer)", "1,91 ГБ", "Y", installed = true),
+
+    AppInfo(name = "Pottyfy: музыка и подкасты", size = "96 МБ", icon = "🎧", installed = true, lastUpdated = "сегодня"),
+    AppInfo(name = "Notion: заметки и задачи", size = "68 МБ", icon = "📝"),
+    AppInfo(name = "Brawl Stars", size = "480 МБ", icon = "💥", game = true),
+    AppInfo(name = "Wildberries: маркетплейс", size = "89 МБ", icon = "🛍️", installed = true, lastUpdated = "в 11:20"),
+    AppInfo(name = "Google Фото: облако и альбом", size = "124 МБ", icon = "🖼️", installed = true, lastUpdated = "вчера"),
+
+    AppInfo(name = "Cut the Rope (2010)", size = "34 МБ", icon = "🍬", game = true, archive = true),
+    AppInfo(name = "Skype Lite Old", size = "52 МБ", icon = "💬", archive = true),
+    AppInfo(name = "Jetpack Joyride Classic", size = "98 МБ", icon = "🚀", game = true, archive = true),
 )
 
 val LocalDeviceAppsState = staticCompositionLocalOf<DeviceAppsViewState> {

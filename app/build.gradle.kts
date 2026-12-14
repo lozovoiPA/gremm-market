@@ -11,7 +11,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.implus.gremmarket"
+        applicationId = "com.implus.gremmarket2"
         minSdk = 25
         targetSdk = 37
         versionCode = 1

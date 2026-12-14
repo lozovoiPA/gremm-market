@@ -26,7 +26,10 @@ import com.implus.gremmarket.ui.components.AppIcon
 import com.implus.gremmarket.ui.deviceapps.AppInfo
 
 @Composable
-fun MediumGameCard(app: AppInfo) {
+fun MediumGameCard(
+    app: AppInfo,
+    showBadges: Boolean = true
+) {
     Column(
         modifier = Modifier
             .width(110.dp)
@@ -56,7 +59,9 @@ fun MediumGameCard(app: AppInfo) {
                 overflow = TextOverflow.Ellipsis
             )
             //Spacer(modifier = Modifier.height(4.dp))
-            AppBadgeRow(app)
+            if (showBadges) {
+                AppBadgeRow(app)
+            }
         }
     }
 }

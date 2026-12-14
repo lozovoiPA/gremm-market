@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
@@ -37,11 +36,136 @@ import com.implus.gremmarket.ui.components.gamecards.ListCardsSection
 import com.implus.gremmarket.ui.components.gamecards.MediumCardCarousel
 import com.implus.gremmarket.ui.deviceapps.AppInfo
 
-@OptIn(ExperimentalMaterial3Api::class)
+
 @Composable
-fun HomeScreen(
-    topBar: @Composable (() -> Unit) = {}
+fun HomeScreenScaffold(
+    modifier: Modifier = Modifier,
+    includeTabs: Boolean = true,
+    content: @Composable ((PaddingValues, Modifier) -> Unit) = { paddingValues, modifier -> HomeGamesContent(paddingValues, modifier) }
 ) {
+    Scaffold(
+        modifier = modifier,
+        containerColor = colorResource(R.color.MarketBackground),
+        topBar = {
+            Column() {
+                val topBarColors = TopAppBarDefaults.topAppBarColors().copy(
+                    containerColor = colorResource(R.color.MarketBackground)
+                )
+                HomeTopBar(
+                    modifier
+                        .padding(
+                            end = WindowInsets.safeDrawing.asPaddingValues().calculateEndPadding(LocalLayoutDirection.current)
+                        ),
+                    topBarColors
+                )
+                if (includeTabs) {
+                    HomeTabCarousel(modifier)
+                }
+                HorizontalDivider(
+                    modifier = modifier
+                        .fillMaxWidth()
+                        .padding(0.dp)
+                    ,
+                    thickness = 1.dp,
+                    color = Color.LightGray
+                )
+            }
+        },
+        bottomBar = { HomeBottomBar(modifier) }
+    ) {
+            contentPadding ->
+        var innerPadding = WindowInsets.safeDrawing.asPaddingValues().calculateEndPadding(LocalLayoutDirection.current)
+        innerPadding *= 2
+
+        val modifierInner = modifier
+            .padding(
+                start = innerPadding,
+                end = innerPadding
+            )
+
+        content(contentPadding, modifierInner)
+    }
+}
+
+@Composable
+fun HomeGamesContent(
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier
+) {
+    LazyColumn(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(contentPadding)
+            .consumeWindowInsets(contentPadding)
+            .windowInsetsPadding(
+                WindowInsets.safeDrawing.only(
+                    WindowInsetsSides.Horizontal
+                )
+            )
+            .background(colorResource(R.color.MarketBackground)),
+        contentPadding = PaddingValues(bottom = 16.dp)
+    ) {
+        item {
+            CategoryHeader("Премиум-игры")
+            //Spacer(modifier = Modifier.height(2.dp))
+            BigGameCardCarousel()
+            Spacer(modifier = Modifier.height(18.dp))
+        }
+        item {
+            CategoryHeader(title = "Специально для вас", false)
+            Spacer(modifier = Modifier.height(8.dp))
+            val apps = listOf(
+                AppInfo(
+                    name = "Jojo's Bizarre Adventure: GS",
+                    size = "",
+                    icon = "\uD835\uDC09⭑\uD835\uDC09\u200F⭑",
+                    rating = "3,8",
+                    iconBgColor = Color.Yellow
+                ),
+                AppInfo(
+                    name = "Genshin Impact",
+                    size = "",
+                    icon = "⚔️✨",
+                    rating = "4,5"
+                ),
+                AppInfo(
+                    name = "Minecraft",
+                    size = "",
+                    icon = "⛏️\ud83d\udfe9",
+                    rating = "4,7"
+                ),
+                AppInfo(
+                    name = "Candy Crush Saga",
+                    size = "",
+                    icon = "\uD83C\uDF6C\uD83D\uDC9A",
+                    rating = "4,6"
+                ),
+                AppInfo(
+                    name = "Terraria",
+                    size = "",
+                    icon = "\uD83C\uDF33\uD83D\uDDE1",
+                    rating = "4,4"
+                ),
+                AppInfo(
+                    name = "Monument Valley",
+                    size = "",
+                    icon = "\uD835\uDC02\uD83D\uDD3A",
+                    rating = "4,8"
+                )
+            )
+            MediumCardCarousel(apps)
+            Spacer(modifier = Modifier.height(15.dp))
+        }
+
+        item {
+            CategoryHeader(title = "Рекомендуем")
+            ListCardsSection(recommendedApps)
+        }
+    }
+}
+
+@Composable
+fun HomeScreenOld() {
     val modifier = Modifier // Сдвиг элементов относительно системных треев
         .windowInsetsPadding(
             WindowInsets.safeDrawing.only(

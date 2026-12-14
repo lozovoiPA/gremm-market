@@ -1,6 +1,5 @@
 package com.implus.gremmarket.ui.deviceapps.topbar
 
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
@@ -14,7 +13,6 @@ import com.implus.gremmarket.R
 import com.implus.gremmarket.ui.Destination
 import com.implus.gremmarket.ui.components.ActionIcon
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DeviceAppsTopBarHeader(
     modifier: Modifier,
@@ -33,7 +31,7 @@ fun DeviceAppsTopBarHeader(
         },
         navigationIcon = {
             ActionIcon(
-                onClick = { navController.navigate(Destination.HOME_GAMES.route) },
+                onClick = { navController.navigate(Destination.HOME.route) },
                 icon = ImageVector.vectorResource(R.drawable.outline_arrow_back_24)
             )
         }

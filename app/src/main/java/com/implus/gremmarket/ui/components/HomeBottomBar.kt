@@ -26,13 +26,16 @@ import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.implus.gremmarket.HomeLocalNavigation
 import com.implus.gremmarket.R
 import com.implus.gremmarket.TextSecondary
+import com.implus.gremmarket.ui.Destination
 
 @Composable
 fun HomeBottomBar(
     modifier: Modifier = Modifier
 ) {
+    val navController = HomeLocalNavigation.current
     var selectedItem by remember { mutableIntStateOf(0) }
     val items = listOf(
         "Игры" to Icons.Filled.SportsEsports,
@@ -40,6 +43,13 @@ fun HomeBottomBar(
         "Поиск" to Icons.Filled.Search,
         "Книги" to Icons.Outlined.Book,
         "Вы" to Icons.Outlined.Person
+    )
+    val destinations = listOf(
+        Destination.HOME_GAMES,
+        null,
+        null,
+        null,
+        Destination.HOME_APPSINFO
     )
 
     Box(
@@ -67,7 +77,12 @@ fun HomeBottomBar(
                         )
                     },
                     selected = selectedItem == index,
-                    onClick = { selectedItem = index },
+                    onClick = {
+                        if(selectedItem != index) {
+                            selectedItem = index
+                            destinations[index]?.route?.let { navController.navigate(it) }
+                        }
+                    },
                     colors = NavigationBarItemDefaults.colors(
                         selectedIconColor = colorResource(R.color.HomeBottomBarText),
                         selectedTextColor = colorResource(R.color.HomeBottomBarText),
