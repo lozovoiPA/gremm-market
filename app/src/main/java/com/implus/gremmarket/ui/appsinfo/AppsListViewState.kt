@@ -1,11 +1,19 @@
 package com.implus.gremmarket.ui.appsinfo
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Archive
+import androidx.compose.material.icons.outlined.InstallMobile
+import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.outlined.PhonelinkErase
+import androidx.compose.material.icons.outlined.PhonelinkRing
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.implus.gremmarket.ui.deviceapps.AppFilters
@@ -21,13 +29,14 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.yield
 
 enum class AppsListFilter(
-    val label: String
+    val label: String,
+    val iconVector: ImageVector
 ) {
-    ALL("Все"),
-    ON_DEVICE("На устройстве"),
-    NOT_INSTALLED("Скачанные ранее"),
-    WISHLIST("Список желаний"),
-    ARCHIVE("Архив");
+    ALL("Все", Icons.Outlined.MoreVert),
+    ON_DEVICE("На устройстве", Icons.Outlined.InstallMobile),
+    NOT_INSTALLED("Скачанные ранее", Icons.Outlined.PhonelinkRing),
+    WISHLIST("Список желаний", Icons.Outlined.Star),
+    ARCHIVE("Архив", Icons.Outlined.Archive);
 
     fun matches(app: AppInfo): Boolean {
         return when (this) {
