@@ -6,14 +6,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.implus.gremmarket.AccountScreen
+import com.implus.gremmarket.AppsListScreen
 import com.implus.gremmarket.DeviceAppsScreen
 import com.implus.gremmarket.HomeScreen
+import com.implus.gremmarket.ui.appsinfo.AppsListFilter
 
 enum class Destination(
     val route: String,
@@ -27,7 +31,11 @@ enum class Destination(
     DEVICEAPPS("device-apps", ""),
     DEVICEAPPS_GENERAL("device-apps-general", "Общие сведения"),
     DEVICEAPPS_APPS("device-apps-management", "Управление"),
-    APPSLIST("apps-list", "Ваши приложения")
+    APPSLIST("apps-list?filter={filter}", "Список приложений")
+}
+
+fun appsListRoute(filter: AppsListFilter = AppsListFilter.ALL): String {
+    return "apps-list?filter=${filter.name}"
 }
 
 @Composable
@@ -52,8 +60,19 @@ fun AppNavHost(
                 HomeScreen()
             }
         }
-        composable(Destination.APPSLIST.route) {
-            //HomeScreen()
+        composable(
+            route = Destination.APPSLIST.route,
+            arguments = listOf(
+                navArgument("filter") {
+                    type = NavType.StringType
+                    defaultValue = AppsListFilter.ALL.name
+                }
+            )
+        ) { entry ->
+            val filterArg = entry.arguments?.getString("filter") ?: AppsListFilter.ALL.name
+            val initialFilter = runCatching { AppsListFilter.valueOf(filterArg) }
+                .getOrDefault(AppsListFilter.ALL)
+            AppsListScreen(initialFilter = initialFilter)
         }
         composable(
             route = Destination.ACCOUNT.route,
@@ -80,10 +99,5 @@ fun AppNavHost(
                 DeviceAppsScreen()
             }
         }
-//        composable(
-//            route = Destination.DEVICEAPPS.route
-//        ) {
-//            DeviceAppsScreen()
-//        }
     }
 }

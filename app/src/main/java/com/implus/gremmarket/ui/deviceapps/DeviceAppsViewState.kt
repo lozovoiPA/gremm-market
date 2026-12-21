@@ -298,6 +298,57 @@ val sampleApps = listOf(
     AppInfo(name = "Cut the Rope (2010)", size = "34 МБ", icon = "🍬", game = true, archive = true),
     AppInfo(name = "Skype Lite Old", size = "52 МБ", icon = "💬", archive = true),
     AppInfo(name = "Jetpack Joyride Classic", size = "98 МБ", icon = "🚀", game = true, archive = true),
+
+    AppInfo(
+        name = "Jewel Legend: три в ряд игры",
+        size = "94 МБ",
+        icon = "💎",
+        game = true,
+        iconBgColor = Color(0xFF0F52BA),
+        rating = "4,8",
+        shortDescription = "Классические игры три в ряд без интернета! Развивает логику и успокаивает нервы!",
+        wishlist = true
+    ),
+    AppInfo(
+        name = "Измерения Антиматерии",
+        size = "56 МБ",
+        icon = "⚛️",
+        game = true,
+        iconBgColor = Color(0xFFFFFFFF),
+        rating = "4,7",
+        shortDescription = "Как много Антиматерии вы сможете создать?",
+        wishlist = true
+    ),
+    AppInfo(
+        name = "ПИФЛИ",
+        size = "129 МБ",
+        icon = "🐱",
+        game = true,
+        iconBgColor = Color(0xFFFFF59D),
+        rating = "4,4",
+        shortDescription = "Готовься, целься, пли! Сыграйте в Piffle, аркадную игру-головоломку с котиками.",
+        wishlist = true
+    ),
+    AppInfo(
+        name = "Нонограм - Японский кроссворд",
+        size = "48 МБ",
+        icon = "🧩",
+        game = true,
+        iconBgColor = Color(0xFFE0E0E0),
+        rating = "4,3",
+        shortDescription = "Решайте нонограммы - головоломки с цифрами! Открывайте новые изображения!",
+        wishlist = true
+    ),
+    AppInfo(
+        name = "Chillquarium",
+        size = "72 МБ",
+        icon = "🐟",
+        game = true,
+        iconBgColor = Color(0xFF00897B),
+        rating = "4,5",
+        shortDescription = "Уютный idle: разводи рыб, расширяй аквариумы, собирай редких",
+        wishlist = true
+    )
 )
 
 val LocalDeviceAppsState = staticCompositionLocalOf<DeviceAppsViewState> {

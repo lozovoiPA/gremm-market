@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -20,16 +21,27 @@ class AppsRepository(
     var activeDownloads by mutableStateOf<Map<Int, DownloadProgress>>(emptyMap())
         private set
 
+    private val downloadJobs = mutableMapOf<Int, Job>()
+
     fun startDownload(appIds: Collection<Int>) {
         appIds.forEach { appId ->
             if (appId in activeDownloads) return@forEach
             val app = apps[appId]
             activeDownloads = activeDownloads + (appId to DownloadProgress(totalBytes = app.sizeBytes))
 
-            scope.launch {
-                simulateAppDownload(appId, app.sizeBytes)
+            downloadJobs[appId] = scope.launch {
+                try {
+                    simulateAppDownload(appId, app.sizeBytes)
+                } finally {
+                    downloadJobs.remove(appId)
+                }
             }
         }
+    }
+
+    fun cancelDownload(appId: Int) {
+        downloadJobs.remove(appId)?.cancel()
+        activeDownloads = activeDownloads - appId
     }
 
     private suspend fun simulateAppDownload(appId: Int, totalBytes: Long) {
@@ -65,7 +77,7 @@ class AppsRepository(
 
         delay(1000.milliseconds)
         activeDownloads = activeDownloads - appId
-        updateApp(appId) { it.copy(installed = true) }
+        updateApp(appId) { it.copy(installed = true, archive = false) }
     }
 
     private fun updateApp(appId: Int, transform: (AppInfo) -> AppInfo) {

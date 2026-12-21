@@ -40,6 +40,9 @@ import com.implus.gremmarket.ui.account.AccountScreenContent
 import com.implus.gremmarket.ui.account.AccountScreenScaffold
 import com.implus.gremmarket.ui.appsinfo.AppsInfoScreenContent
 import com.implus.gremmarket.ui.appsinfo.AppsInfoScreenScaffold
+import com.implus.gremmarket.ui.appsinfo.AppsListContent
+import com.implus.gremmarket.ui.appsinfo.AppsListFilter
+import com.implus.gremmarket.ui.appsinfo.AppsListScaffold
 import com.implus.gremmarket.ui.deviceapps.DeviceAppsScreenScaffold
 import com.implus.gremmarket.ui.deviceapps.content.DeviceAppsGeneralContent
 import com.implus.gremmarket.ui.deviceapps.content.DeviceAppsManagementContent
@@ -95,6 +98,11 @@ fun HomeScreen() {
     val activity = view.context.findActivity()
     val window = activity?.window
 
+    val localNavigation = LocalNavigation.current
+    val backStackEntry_ by localNavigation.currentBackStackEntryAsState()
+    val currentRoute_ = backStackEntry_?.destination?.route
+    val currentGraph_ = backStackEntry_?.destination?.hierarchy?.lastOrNull()?.route
+
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -111,7 +119,7 @@ fun HomeScreen() {
                 NavHost(
                     navController = navController,
                     route = Destination.HOME.route,
-                    startDestination = Destination.HOME_GAMES.route
+                    startDestination = if (currentRoute_ == Destination.HOME_GAMES.route || currentRoute_ == Destination.HOME_APPSINFO.route) currentRoute_ else Destination.HOME_GAMES.route
                 ) {
                     composable(Destination.HOME_GAMES.route) {
                         HomeGamesContent(contentPadding, innerModifier)
@@ -121,6 +129,32 @@ fun HomeScreen() {
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+fun AppsListScreen(
+    initialFilter: AppsListFilter = AppsListFilter.ALL
+) {
+    val view = LocalView.current
+    val activity = view.context.findActivity()
+    val window = activity?.window
+
+    val systemNavBarColor = colorResource(R.color.DeviceAppsBottomBarBlue)
+
+    SideEffect {
+        window?.let {
+            it.navigationBarColor = systemNavBarColor.toArgb()
+        }
+    }
+
+    SystemSurface() { modifier ->
+        AppsListScaffold(
+            modifier = modifier,
+            initialFilter = initialFilter
+        ) { contentPadding, innerModifier ->
+            AppsListContent(contentPadding, innerModifier)
         }
     }
 }

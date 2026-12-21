@@ -99,7 +99,13 @@ fun AccountTopBar(
             }
         },
         actions = {
-            IconButton(onClick = { navController.navigate(Destination.HOME.route) }) {
+            IconButton(
+                onClick = {
+                    if (!navController.popBackStack()) {
+                        navController.navigate(Destination.HOME.route)
+                    }
+                }
+            ) {
                 Icon(
                     imageVector = Icons.Default.Close,
                     contentDescription = "Close"

@@ -18,14 +18,12 @@ import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.implus.gremmarket.HomeLocalNavigation
 import com.implus.gremmarket.R
 import com.implus.gremmarket.TextSecondary
@@ -36,7 +34,13 @@ fun HomeBottomBar(
     modifier: Modifier = Modifier
 ) {
     val navController = HomeLocalNavigation.current
-    var selectedItem by remember { mutableIntStateOf(0) }
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+    val selectedItem = when (currentRoute) {
+        Destination.HOME_APPSINFO.route -> 4
+        else -> 0
+    }
+
     val items = listOf(
         "Игры" to Icons.Filled.SportsEsports,
         "Приложения" to Icons.Filled.GridView,
@@ -78,9 +82,16 @@ fun HomeBottomBar(
                     },
                     selected = selectedItem == index,
                     onClick = {
-                        if(selectedItem != index) {
-                            selectedItem = index
-                            destinations[index]?.route?.let { navController.navigate(it) }
+                        if (selectedItem != index) {
+                            destinations[index]?.route?.let { route ->
+                                navController.navigate(route) {
+                                    popUpTo(Destination.HOME_GAMES.route) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            }
                         }
                     },
                     colors = NavigationBarItemDefaults.colors(

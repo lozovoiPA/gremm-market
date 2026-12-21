@@ -30,7 +30,8 @@ import com.implus.gremmarket.TextSecondary
 @Composable
 fun CategoryHeader(
     title: String,
-    displayButton: Boolean = true
+    displayButton: Boolean = true,
+    buttonAction: () -> Unit = {}
 ) {
     Row(
         modifier = Modifier
@@ -57,7 +58,7 @@ fun CategoryHeader(
                 contentAlignment = Alignment.Center
             ) {
                 IconButton(
-                    onClick = { }
+                    onClick = { buttonAction() }
                 ) {
                     Icon(
                         Icons.AutoMirrored.Filled.ArrowForward,

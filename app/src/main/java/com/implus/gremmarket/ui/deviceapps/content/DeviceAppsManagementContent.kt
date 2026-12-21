@@ -213,7 +213,6 @@ fun DeviceAppsManagementContent(
                                     viewState = viewState
                                 )
                             }
-
                         }
                     }
                     /*
